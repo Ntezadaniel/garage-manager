@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Vehicle;
 use App\Models\WorkOrder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class WorkOrderController extends Controller
 {
-    public function create(Request $request)
+    public function create(Request $request): View
     {
         $vehicleId = $request->query('vehicle');
         $vehicle = $vehicleId ? Vehicle::with('customer')->findOrFail($vehicleId) : null;
@@ -16,7 +18,7 @@ class WorkOrderController extends Controller
         return view('work-orders.create', compact('vehicle'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'vehicle_id' => ['required', 'exists:vehicles,id'],
@@ -38,7 +40,7 @@ class WorkOrderController extends Controller
             ->with('status', 'Work order created successfully.');
     }
 
-    public function show(WorkOrder $workOrder)
+    public function show(WorkOrder $workOrder): View
     {
         $workOrder->load(['vehicle.customer', 'items']);
 
