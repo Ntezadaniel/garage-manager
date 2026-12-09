@@ -12,16 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('work_orders', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('vehicle_id')->constrained()->restrictOnDelete();
-    $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
-    $table->string('status')->default('booked');
-    $table->text('problem')->nullable();
-    $table->text('notes')->nullable();
-    $table->date('date_in');
-    $table->date('date_out')->nullable();
-    $table->timestamps();
-});
+            $table->id();
+            $table->foreignId('vehicle_id')->constrained()->restrictOnDelete();
+            $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->string('status')->default('booked');
+            $table->text('problem')->nullable();
+            $table->text('notes')->nullable();
+            $table->date('date_in');
+            $table->date('date_out')->nullable();
+            $table->timestamps();
+        });
     }
 
     /**

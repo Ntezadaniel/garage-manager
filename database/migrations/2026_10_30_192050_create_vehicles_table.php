@@ -12,16 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('vehicles', function (Blueprint $table) {
-    $table->id();
-    $table->foreignId('customer_id')->constrained()->restrictOnDelete();
-    $table->string('plate')->unique();
-    $table->string('make');
-    $table->string('model');
-    $table->unsignedSmallInteger('year')->nullable();
-    $table->string('engine')->nullable();
-    $table->unsignedInteger('mileage')->nullable();
-    $table->timestamps();
-});
+            $table->id();
+            $table->foreignId('customer_id')->constrained()->restrictOnDelete();
+            $table->string('plate')->unique();
+            $table->string('make');
+            $table->string('model');
+            $table->unsignedSmallInteger('year')->nullable();
+            $table->string('engine')->nullable();
+            $table->unsignedInteger('mileage')->nullable();
+            $table->timestamps();
+        });
     }
 
     /**

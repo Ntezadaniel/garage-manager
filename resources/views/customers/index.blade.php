@@ -14,7 +14,10 @@
                 @foreach ($customers as $customer)
                     <li class="flex items-center justify-between p-4">
                         <div>
-                            <div class="font-medium">{{ $customer->name }}</div>
+                            <a href="{{ route('customers.show', $customer) }}"
+                               class="font-medium text-primary-600 hover:underline">
+                                {{ $customer->name }}
+                            </a>
                             <div class="text-sm text-neutral-500">{{ $customer->phone }}</div>
                         </div>
                         <div class="text-sm text-neutral-500">

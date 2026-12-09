@@ -20,4 +20,11 @@ class CustomerController extends Controller
 
         return view('customers.index', compact('customers', 'search'));
     }
+
+    public function show(Customer $customer)
+    {
+        $customer->load('vehicles');
+
+        return view('customers.show', compact('customer'));
+    }
 }
