@@ -30,7 +30,7 @@ class WorkOrderController extends Controller
         $workOrder = WorkOrder::create([
             'vehicle_id' => $data['vehicle_id'],
             'created_by' => auth()->id(),
-            'status' => 'open',
+            'status' => 'booked',
             'problem' => $data['problem'],
             'notes' => $data['notes'] ?? null,
             'date_in' => $data['date_in'],

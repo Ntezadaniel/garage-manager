@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\WorkOrderStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -12,7 +13,11 @@ class WorkOrder extends Model
 
     protected function casts(): array
     {
-        return ['date_in' => 'date', 'date_out' => 'date'];
+        return [
+            'date_in' => 'date',
+            'date_out' => 'date',
+            'status' => WorkOrderStatus::class,
+        ];
     }
 
     /** @return BelongsTo<Vehicle, $this> */
