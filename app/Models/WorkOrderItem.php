@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class WorkOrderItem extends Model
 {
@@ -11,7 +12,8 @@ class WorkOrderItem extends Model
         'unit_price', 'unit_cost', 'time_value', 'performed_by', 'worker_name',
     ];
 
-    public function workOrder()
+    /** @return BelongsTo<WorkOrder, $this> */
+    public function workOrder(): BelongsTo
     {
         return $this->belongsTo(WorkOrder::class);
     }

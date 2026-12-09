@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class WorkOrder extends Model
 {
@@ -13,12 +15,14 @@ class WorkOrder extends Model
         return ['date_in' => 'date', 'date_out' => 'date'];
     }
 
-    public function vehicle()
+    /** @return BelongsTo<Vehicle, $this> */
+    public function vehicle(): BelongsTo
     {
         return $this->belongsTo(Vehicle::class);
     }
 
-    public function items()
+    /** @return HasMany<WorkOrderItem, $this> */
+    public function items(): HasMany
     {
         return $this->hasMany(WorkOrderItem::class);
     }

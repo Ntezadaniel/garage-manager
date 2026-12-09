@@ -10,11 +10,13 @@ class Vehicle extends Model
 {
     protected $fillable = ['customer_id', 'plate', 'make', 'model', 'year', 'engine', 'mileage'];
 
+    /** @return BelongsTo<Customer, $this> */
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
+    /** @return HasMany<WorkOrder, $this> */
     public function workOrders(): HasMany
     {
         return $this->hasMany(WorkOrder::class);

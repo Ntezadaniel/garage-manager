@@ -9,6 +9,7 @@ class Customer extends Model
 {
     protected $fillable = ['name', 'phone', 'notes'];
 
+    /** @return HasMany<Vehicle, $this> */
     public function vehicles(): HasMany
     {
         return $this->hasMany(Vehicle::class);
