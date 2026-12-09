@@ -1,4 +1,4 @@
-<x-layouts::app :title="Work Order #{{ $workOrder->id }}">
+<x-layouts::app :title="'Work Order #' . $workOrder->id">
     <div class="flex w-full flex-1 flex-col gap-4">
         <div class="flex items-center justify-between">
             <flux:heading size="xl">Work Order #{{ $workOrder->id }}</flux:heading>
