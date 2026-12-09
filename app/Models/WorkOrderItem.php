@@ -18,6 +18,12 @@ class WorkOrderItem extends Model
         return $this->belongsTo(WorkOrder::class);
     }
 
+    /** @return BelongsTo<User, $this> */
+    public function performedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'performed_by');
+    }
+
     public function revenue(): int
     {
         return (int) round($this->quantity * $this->unit_price);

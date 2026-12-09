@@ -14,7 +14,7 @@
                 @foreach ($customers as $customer)
                     <li class="flex items-center justify-between p-4">
                         <div>
-                            <a href="{{ route('customers.show', $customer) }}"
+                            <a href="{{ route('customers.show', ['customer_id' => $customer]) }}"
                                class="font-medium text-primary-600 hover:underline">
                                 {{ $customer->name }}
                             </a>

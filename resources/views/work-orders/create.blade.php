@@ -38,7 +38,6 @@
                     <flux:select name="vehicle_id" id="vehicle_id" required>
                         <option value="">Select a vehicle</option>
                     </flux:select>
-                    <flux:input.hint>Select a customer first to load their vehicles</flux:input.hint>
                 </flux:field>
             @endif
 
@@ -56,6 +55,18 @@
                 <flux:label for="notes">{{ __('Internal Notes') }}</flux:label>
                 <flux:textarea name="notes" id="notes" rows="2" placeholder="Tech notes, parts needed, etc." />
             </flux:field>
+
+            @if ($technicians->isNotEmpty())
+                <flux:field>
+                    <flux:label for="assigned_to">{{ __('Assign Technician') }}</flux:label>
+                    <flux:select name="assigned_to" id="assigned_to">
+                        <option value="">Unassigned</option>
+                        @foreach ($technicians as $tech)
+                            <option value="{{ $tech->id }}">{{ $tech->name }}</option>
+                        @endforeach
+                    </flux:select>
+                </flux:field>
+            @endif
 
             <flux:button type="submit" variant="primary" class="mt-2">
                 Create Work Order

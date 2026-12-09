@@ -4,9 +4,14 @@
         @include('partials.head')
     </head>
     <body class="min-h-screen bg-white dark:bg-zinc-800">
+        <?php
+        $teamParam = auth()->check() && auth()->user()->currentTeam
+            ? ['current_team' => auth()->user()->currentTeam->slug]
+            : [];
+        ?>
         <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
             <flux:sidebar.header>
-                <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
+                <x-app-logo :sidebar="true" href="{{ route('dashboard', $teamParam) }}" wire:navigate />
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
@@ -14,14 +19,18 @@
 
             <flux:sidebar.nav>
                 <flux:sidebar.group :heading="__('Platform')" class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
+                    <flux:sidebar.item icon="home" :href="route('dashboard', $teamParam)" :current="request()->routeIs('dashboard')" wire:navigate>
                         {{ __('Dashboard') }}
                     </flux:sidebar.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
-            <flux:sidebar.item icon="users" :href="route('customers.index')" :current="request()->routeIs('customers.*')" wire:navigate>
+            <flux:sidebar.item icon="users" :href="route('customers.index', $teamParam)" :current="request()->routeIs('customers.*')" wire:navigate>
     {{ __('Customers') }}
+</flux:sidebar.item>
+
+            <flux:sidebar.item icon="credit-card" :href="route('cash-transactions.index', $teamParam)" :current="request()->routeIs('cash-transactions.*')" wire:navigate>
+    {{ __('Cash Transactions') }}
 </flux:sidebar.item>
 
             <flux:spacer />
